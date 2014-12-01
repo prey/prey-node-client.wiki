@@ -1,6 +1,6 @@
 The Prey Node client can be extended through plugins, that can perform a number of different things. The client includes several different ones that can be toggled or customized by editing their settings. We will soon
 
-## Adding or removing plugins
+## Enabling plugins
 
 In order to manage plugins, you'll need to open a Terminal/Console window in order to access the 'plugins' section of the command-line configurator.
 
@@ -45,4 +45,32 @@ $ sudo bin/prey config plugins enable retry-failed-reports
 Succesfully enabled retry-failed-reports plugin.
 ```
 
-Nice! The retry-failed-reports plugin is now enabled.
+Nice! The retry-failed-reports plugin is now enabled. Let's set up the `campfire` plugin. In this case we'll get a few options.
+
+``` sh
+$ sudo bin/prey config plugins enable campfire
+
+The Prey user's Campfire user/API token. You need to use a separate user for this, not your own. 
+ - token: abcdef123456
+Your Campfire's account subdomain. 
+ - subdomain: foobar
+The Room ID to connect to. It's the last part of the URL when the chat window is open. 
+ - room_id: 123456
+The nickname under which Prey will appear on the chat room. 
+ - nickname: [prey] 
+The magic word you'll use on the chat room to identify yourself. 
+ - magic_word: [prettyplease]
+
+Succesfully enabled campfire plugin.
+```
+
+Slick. From now on we'll be able to control Prey through a campfire chat session, on room `123456` from the `foobar` subdomain (eg. foobar.campfirenow.com).
+
+## Disabling plugins
+
+Just run the 'disable' command, passing the name of the plugin.
+
+``` sh
+$ sudo bin/prey config plugins disable retry-failed-reports
+Succesfully disabled retry-failed-reports plugin.
+```
