@@ -10,7 +10,7 @@ Let's take a look at the `reports-to-inbox` package definition:
 {
   "name": "prey-plugin-reports-to-inbox",
   "description": "Delivers a copy of each generated report to a specified inbox, directly via SMTP (no password needed).",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "options": {
     "recipient": {
       "message": "Enter email address for delivery. This is where the reports will be sent.",
@@ -36,7 +36,7 @@ The name, description and version are needed by NPM to allow finding in the NPM 
 
 ## Entry point (index.js)
 
-Let's take a look at the `reports-to-inbox` index.js file, from version 0.0.1. You'll see it's quite simple:
+Let's take a look at the `reports-to-inbox` index.js file, from version 0.0.2. You'll see it's quite simple:
 
 ``` js
 var agent,
@@ -68,4 +68,19 @@ You're probably wonder what `this` is. `this` is the agent object that contains 
 
 ## The agent object 
 
-[WIP]
+All of the plugin exportable functions are called within the context of the agent, which contains the following properties:
+
+``` js
+    config     // a scoped settings manager to retrieve and store plugin-specific or global settings
+    logger     // a logger to print info, warning, error or debug messages to the log file
+    version    // the version of the client (e.g. '1.2.3') 
+    system     // the system functions, as declared in `lib/system`
+    helpers    // the helper functions, as declared in `lib/helpers`
+    program    // an instance of the commander lib, with the parsed command line arguments
+    hooks      // the agent hooks from `lib/agent/hooks`
+    commands   // the commands module from `lib/agent/commands`
+    providers  // the provider controller from `lib/agent/providers`
+    transports // the transports defined in `lib/agent/transports` (e.g. http, smtp, etc)
+```
+
+[Work in progress...]
