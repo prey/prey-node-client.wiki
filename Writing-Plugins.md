@@ -188,7 +188,7 @@ The transports defined in `lib/agent/transports` (e.g. http, smtp, etc).
 
 ## Putting it to a use
 
-Ok, so why don't we build something? As we already know, the most basic skeleton for a plugin are the `load()` and `unload()` functions. Let's declare them and also store the agent object in a local, shared variable so we can reuse it when we want to.
+Ok, so why don't we build something? As we already know, the most basic plugin requires two functions: `load()` and `unload()`. Let's declare them and also store the agent/this object in a local, shared variable so we can reuse it when we want to.
 
 ``` js
 var agent;
@@ -229,7 +229,6 @@ function check_processes() {
 exports.load = function() {
   agent = this;
   
-  action        = agent.config.get('action');
   nasty_user    = agent.config.get('nasty_user');
   nasty_process = agent.config.get('nasty_process');
 
@@ -264,7 +263,7 @@ function check_command(command, target) {
 }
 
 function check_processes() {
-  if (!missing) return; // if not missing, stop here
+  if (!missing) return; // if not missing, stop right here.
 
   // get the list of running processes using the providers controller
   agent.providers.get('process_list', function(err, list) {
@@ -272,13 +271,13 @@ function check_processes() {
       return agent.logger.error('Error getting processes: ' + err.message);
     
     // for each running process, check if its name matches the one that's flagged
-    list.forEach(function(process) {
-      if (process.name.match(nasty_process)) {
+    list.forEach(function(program) {
+      if (program.name.match(nasty_process)) {
         if (action != 'kill')
           show_alert();
 
         if (action != 'alert')
-          kill_process(process.pid);
+          kill_process(program.pid);
       }
     })
   })
@@ -291,8 +290,7 @@ function show_alert() {
 
 function kill_process(pid) {
   // we'll use the handy kill_as_logged_user command to terminate this guy
-  // given that we're not running as the logged user, we need impersonation
-  // for this to work.
+  // given that we're not running as the logged user, so we need to impersonate.
   
   agent.system.kill_as_logged_user(pid, function(err) {
     var result = !err ? 'Successfully killed flagged process.' : 'Unable to kill: ' + err.message;
