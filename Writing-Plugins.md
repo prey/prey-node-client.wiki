@@ -202,14 +202,59 @@ exports.unload = function() {
 }
 ```
 
-Cool. Now let's actually **do** something. What about preventing a specific process from being launched whenever my computer is marked missing through the Control Panel? Let's see.
+Cool. Now let's actually **do** something. What about preventing a specific process from being launched by a specific user? Let's see.
+
+
+``` js
+var agent,
+    nasty_user,
+    nasty_process;
+
+function check_processes() {
+
+  // get the list of running processes using the providers controller
+  agent.providers.get('process_list', function(err, list) {
+    if (err) 
+      return agent.logger.error('Error getting processes: ' + err.message);
+    
+    // for each running process, check if its name matches the one that's flagged
+    list.forEach(function(program) {
+      if (program.user == nasty_user && program.name.match(nasty_process)) {
+        process.kill(program.pid);
+      }
+    })
+  })
+}
+
+exports.load = function() {
+  agent = this;
+  
+  action        = agent.config.get('action');
+  nasty_user    = agent.config.get('nasty_user');
+  nasty_process = agent.config.get('nasty_process');
+
+  // set up a timer to check the running processes, every 60 seconds
+  timer = setInterval(check_processes, 60000);
+}
+
+exports.unload = function() {
+  agent = null;
+
+  // ensure the interval no longer runs.
+  if (timer) clearInterval(timer);
+}
+```
+
+Not bad, eh? Now let's try to make this baby a bit smarted. What about preventing a process from being launched **only on certain conditions**? Let's use Prey's missing/not missing commands as a semaphore to limit whether the check is performed. 
+
+And while we're at it, why don't we tell the user that he's breaking the rules? 
 
 ``` js
 var agent,
     missing,
-    nasty_program,
-    alert_message,
-    action;
+    action,
+    nasty_process,
+    alert_message;
 
 function check_command(command, target) {
   if (target == 'missing' || target == 'stolen') {
@@ -218,20 +263,22 @@ function check_command(command, target) {
   }
 }
 
-function check_programs() {
-  // get the list of running programs using the providers controller
-  agent.providers.get('running_programs', function(err, list) {
+function check_processes() {
+  if (!missing) return; // if not missing, stop here
+
+  // get the list of running processes using the providers controller
+  agent.providers.get('process_list', function(err, list) {
     if (err) 
-      agent.logger.error('Error getting programs: ' + err.message);
+      return agent.logger.error('Error getting processes: ' + err.message);
     
-    // for each running program, check if its name matches the one that's flagged
-    list.forEach(function(program) {
-      if (program.name.match(nasty_program)) {
+    // for each running process, check if its name matches the one that's flagged
+    list.forEach(function(process) {
+      if (process.name.match(nasty_process)) {
         if (action != 'kill')
           show_alert();
 
         if (action != 'alert')
-          kill_program(program.pid);
+          kill_process(process.pid);
       }
     })
   })
@@ -242,7 +289,7 @@ function show_alert() {
   agent.commands.run('start', 'alert', { message: alert_message });
 }
 
-function kill_program(pid) {
+function kill_process(pid) {
   // we'll use the handy kill_as_logged_user command to terminate this guy
   // given that we're not running as the logged user, we need impersonation
   // for this to work.
@@ -257,14 +304,14 @@ exports.load = function() {
   agent = this;
   
   action        = agent.config.get('action');
-  nasty_program = agent.config.get('nasty_program');
+  nasty_process = agent.config.get('nasty_process');
   alert_message = agent.config.get('alert_message');
 
   // first, make sure we know whenever the device is marked or unmarked missing/stolen
   agent.hooks.on('command', check_command);
 
-  // set up a timer to check the running programs, every 60 seconds
-  timer = setInterval(check_programs, 60000);
+  // set up a timer to check the running processes, every 60 seconds
+  timer = setInterval(check_processes, 60000);
 }
 
 exports.unload = function() {
@@ -275,21 +322,23 @@ exports.unload = function() {
 }
 ```
 
-That's pretty much it. If you see, we need the user to define three options for the plugin to work. One is the `flagged_program`, that is, the name of the command that will trigger the following action. The second one is the action to take whenever that occurs, that can be either 'alert', 'kill', or 'both'. The third one is, of course, the alert message itself, which should only be requested unless the 'kill' action is chosen. 
+Sweet.
 
-So we already know what needs to go into our plugin definition to wrap it all up. Let's call this plugin 'nasty program'.
+If you see, we need the user to define three options for the plugin to work. One is the `nasty_process`, that is, the name of the command that will trigger the following action. The second one is the action to take whenever that occurs, that can be either 'alert', 'kill', or 'both'. The third one is, of course, the alert message itself, which should only be requested unless the 'kill' action is chosen. 
+
+So we already know what needs to go into our plugin definition to wrap it all up. Let's call this plugin 'nasty process'.
 
 ``` js
 {
-  "name": "prey-plugin-nasty-program",
-  "description": "Shows an alert or terminates a specific program, whenever launched.",
+  "name": "prey-plugin-nasty-process",
+  "description": "Shows an alert or terminates a specific process, whenever launched.",
   "version": "0.0.2",
   "options": {
-    "nasty_program": {
-      "message": "The name of the nasty program as seen via the ps command (e.g. nasty-program)"
+    "nasty_process": {
+      "message": "The name of the nasty process as seen via the ps command (e.g. nasty-process)"
     },
     "action": {
-      "message": "Whether to show an alert, kill the program, or both. (alert/kill/both)",
+      "message": "Whether to show an alert, kill the process, or both. (alert/kill/both)",
       "default": "alert",
       "regex":  "^(alert|kill|both)$"
     },
@@ -304,23 +353,23 @@ So we already know what needs to go into our plugin definition to wrap it all up
 }
 ```
 
-Now, let's make sure these two files (index.js and package.json) are inserted into the `lib/agent/plugins/nasty-program` and then enable the plugin.
+Now, let's make sure these two files (index.js and package.json) are inserted into the `lib/agent/plugins/nasty-process` and then enable the plugin.
 
 ``` sh
 
-$ ls -al lib/agent/plugins/nasty-program
+$ ls -al lib/agent/plugins/nasty-process
 index.js package.json
 
-$ sudo bin/prey config plugins enable nasty-program
+$ sudo bin/prey config plugins enable nasty-process
 
-The name of the nasty program as seen via the ps command (e.g. nasty-program)
+The name of the nasty process as seen via the ps command (e.g. nasty-process)
  - nasty-program: foobar 
-Whether to show an alert, kill the program, or both. (alert/kill/both)
+Whether to show an alert, kill the process, or both. (alert/kill/both)
  - action: both
 Message to show, if action is either 'alert' or 'both'.
  - alert_message: Hey there! This program is too nasty to run on this computer. Sorry.
 
-Succesfully enabled nasty-program plugin.
+Succesfully enabled nasty-process plugin.
 ```
 
-There you go. Your first plugin is now ready to roll.
+There you go mister. Ready to roll!
