@@ -207,6 +207,7 @@ Cool. Now let's actually **do** something. What about preventing a specific proc
 
 ``` js
 var agent,
+    timer,
     nasty_user,
     nasty_process;
 
@@ -250,6 +251,7 @@ And while we're at it, why don't we tell the user that he's breaking the rules?
 
 ``` js
 var agent,
+    timer,
     missing,
     action,
     nasty_process,
