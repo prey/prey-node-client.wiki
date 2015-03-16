@@ -1,0 +1,44 @@
+# Installation
+
+## Download
+
+You can get the latest version of the node client in our [download page](https://preyproject.com/download). The installers are available for both 32 and 64 bit architectures. Please, make sure you download the version that corresponds with the architecture of your Operating System. 
+
+### Operative System Architecture
+If you need help identifying your Operative System architecture, here's how:
+
+- [Windows Vista](http://windows.microsoft.com/en-us/windows/32-bit-and-64-bit-windows#1TC=windows-vista)
+- [Windows 7](http://windows.microsoft.com/en-us/windows/32-bit-and-64-bit-windows#1TC=windows-7)
+- [Windows 8 and 8.1](http://pcsupport.about.com/od/windows-8/a/windows-8-64-bit-32-bit.htm)
+- [Mac OS X](http://www.wikihow.com/Determine-If-You-Are-Running-the-32-Bit-or-64-Bit-Kernel-in-Mac-OSX)
+- [GNU/Linux](http://www.howtogeek.com/198615/how-to-check-if-your-linux-system-is-32-bit-or-64-bit/)
+
+## Supported operating systems
+
+- Windows: Windows XP Professional, Windows Vista, Windows 7, Windows 8, Windows 8.1
+- Mac OS X: Lion (10.7), Mountain Lion (10.8), Mavericks (10.9), Yosemite (10.10)
+- Ubuntu: All currently supported versions by Canonical
+
+## Installing in Windows
+
+## Installing in Mac OS X.
+
+## Installing in Linux
+
+### Ubuntu
+
+### Other distributions
+
+## Unattended install
+
+### Windows
+
+### Mac OS X
+
+### Linux
+
+## Mass deployment
+
+### Windows
+
+### Mac OS X
