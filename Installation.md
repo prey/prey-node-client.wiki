@@ -26,6 +26,30 @@ Luckily for you, the installation process will take of uninstalling and cleaning
 
 ## Installing in Windows
 
+### 
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/1.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/2.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/3.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/4.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/5.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/6.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/7.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/8.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/9.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/10.png
+
+https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/11.png
+
 ## Installing in Mac OS X.
 
 ## Installing in GNU/Linux
