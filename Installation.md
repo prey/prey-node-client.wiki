@@ -18,12 +18,17 @@ If you need help identifying your Operative System architecture, here's how:
 - Windows: Windows XP Professional, Windows Vista, Windows 7, Windows 8, Windows 8.1
 - Mac OS X: Lion (10.7), Mountain Lion (10.8), Mavericks (10.9), Yosemite (10.10)
 - Ubuntu: All currently supported versions by Canonical
+- Other GNU/Linux: 
+
+## Upgrading from Prey Bash Client
+
+Luckily for you, the installation process will take of uninstalling and cleaning any traces of previous versions of Prey installed in your system, including the [bash client](https://github.com/prey/prey-bash-client/). This applies for both the attended and unattended installation processes, the latest being very handy when it comes to upgrading from the bash client to the node client in a huge amount of devices.
 
 ## Installing in Windows
 
 ## Installing in Mac OS X.
 
-## Installing in Linux
+## Installing in GNU/Linux
 
 ### Ubuntu
 
@@ -35,10 +40,18 @@ If you need help identifying your Operative System architecture, here's how:
 
 ### Mac OS X
 
-### Linux
+### GNU/Linux
 
 ## Mass deployment
 
 ### Windows
 
 ### Mac OS X
+
+## Configuring Prey
+
+### Windows
+
+### Mac OS X
+
+### GNU/Linux
