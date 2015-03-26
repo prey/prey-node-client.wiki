@@ -4,8 +4,8 @@
 
 You can get the latest version of the node client in our [download page](https://preyproject.com/download). The installers are available for both 32 and 64 bit architectures. Please, make sure you download the version that corresponds with the architecture of your Operating System. 
 
-### Operative System Architecture
-If you need help identifying your Operative System architecture, here's how:
+### Operating System Architecture
+If you need help identifying your Operating System architecture, here's how:
 
 - [Windows Vista](http://windows.microsoft.com/en-us/windows/32-bit-and-64-bit-windows#1TC=windows-vista)
 - [Windows 7](http://windows.microsoft.com/en-us/windows/32-bit-and-64-bit-windows#1TC=windows-7)
@@ -61,6 +61,8 @@ Luckily for you, the installation process will take of uninstalling and cleaning
 ## Unattended install
 
 ### Windows
+
+Download the [latest version](https://github.com/prey/prey-node-client/wiki/Installation#download) of Prey (MSI installers are available on demand for Pro users), run the command prompt as an administrator, and follow the instructions bellow.
 
 ### Mac OS X
 
