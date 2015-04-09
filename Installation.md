@@ -64,10 +64,15 @@ Luckily for you, the installation process will take of uninstalling and cleaning
 
 Download the [latest version](https://github.com/prey/prey-node-client/wiki/Installation#download) of Prey (MSI installers are available on demand for Pro users), run the command prompt as an administrator, and follow the instructions bellow.
 
+http://docs.preyproject.com/article/107-how-to-mass-deploy-prey-for-windows
+
 ### Mac OS X
+
+http://docs.preyproject.com/article/63-how-to-mass-deploy-prey-for-mac-os-x
 
 ### GNU/Linux
 
+http://docs.preyproject.com/article/27-how-to-mass-deploy-prey-for-linux
 ## Mass deployment
 
 ### Windows
