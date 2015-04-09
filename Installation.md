@@ -22,41 +22,13 @@ If you need help identifying your Operating System architecture, here's how:
 
 ## Upgrading from Prey Bash Client
 
-Luckily for you, the installation process will take of uninstalling and cleaning any traces of previous versions of Prey installed in your system, including the [bash client](https://github.com/prey/prey-bash-client/). This applies for both the attended and unattended installation processes, the latest being very handy when it comes to upgrading from the bash client to the node client in a huge amount of devices.
+The installation process takes care of uninstalling and cleaning any traces of previous versions of Prey installed in your system, including the [bash client](https://github.com/prey/prey-bash-client/). This applies for both the attended and unattended installation processes, the latest being very handy when it comes to upgrading from the bash client to the node client in a huge amount of devices.
 
-## Installing in Windows
+## Installing Prey
 
-### 
+Regardless of the Operating System, the installation process is very straight-forward. Just execute the installer and follow the instructions. After you're done, the Prey configurator will open up and let you enter your authentication credentials.
 
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/1.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/2.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/3.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/4.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/5.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/6.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/7.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/8.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/9.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/10.png)
-
-![](https://dl.dropboxusercontent.com/u/76666/prey/node-install/windows/11.png)
-
-## Installing in Mac OS X.
-
-## Installing in GNU/Linux
-
-### Ubuntu
-
-### Other distributions
+## Re-installing Prey
 
 ## Unattended install
 
