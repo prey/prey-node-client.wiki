@@ -72,7 +72,7 @@ The same  PKG we distribute for normal users also contains the logic to check if
 
 This means that if the `API_KEY` verification fails, the install process will exit with a fatal error and it won't copy anything.
 
-npm
+#### npm
 
 ```
 npm install -g prey   # this will make the 'prey' command available system-wide
