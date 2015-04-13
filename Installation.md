@@ -34,9 +34,32 @@ Regardless of the Operating System, the installation process is very straight-fo
 
 ### Windows
 
-Download the [latest version](https://github.com/prey/prey-node-client/wiki/Installation#download) of Prey (MSI installers are available on demand for Pro users), run the command prompt as an administrator, and follow the instructions bellow.
+Download the latest version of Prey (MSI installers are available on demand for Pro users), run the command prompt as an administrator, and follow the instructions bellow.
 
-http://docs.preyproject.com/article/107-how-to-mass-deploy-prey-for-windows
+Important: Please reboot after installing Prey.
+
+Both the  MSI and the NSIS .exe packages support silent installation. Unlike the OS X version, the verification is done after the files have been copied, and there's a difference in the behaviour between theMSI and the EXE, as described below. The commands are:
+
+```
+msiexec.exe /i prey-windows-1.X.X-x64.msi /lv installer.log /q AGREETOLICENSE=yes API_KEY=foobar123
+```
+The  /q parameter can be changed to /qn+, in which case a window is shown at the end of the process showing whether the installation succeeded or not.
+
+In order to disable  API_KEY validation, and to simply copy it to the `prey.conf` file (useful when installing without and Internet connection), add the `SKIP_VALIDATION=yes` parameter.
+
+```
+msiexec.exe /i prey-windows-1.X.X-x64.msi /lv installer.log /qn+ AGREETOLICENSE=yes API_KEY=foobar123 SKIP_VALIDATION=yes
+```
+And for the  EXE package:
+
+prey-windows-1.X.X-x64.exe /S /API_KEY=foobar123
+The difference between these two methods is that:
+
+The MSI package will fail and rollback the installation if it's unable to verify the API_KEY, either because it is invalid or there was a connection error.
+The EXE package, however, will not fail and finish the installation. This allows running the command afterwards or opening the GUI to finish the installation correctly.
+So basically we can choose any of the two behaviours based on the requirements of a specific user. The EXE package is mostly intended for regular users (i.e. not corporate deployments), however we thought it would be good to have the  API_KEY option anyway.
+
+The  EXE installer already performs a check if a pre-1.x config file is found, so basically the account authorize logic was already there.
 
 ### Mac OS X
 
