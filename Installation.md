@@ -34,7 +34,7 @@ Regardless of the Operating System, the installation process is very straight-fo
 
 ### Windows
 
-Download the latest version of Prey (MSI installers are available on demand for Pro users), run the command prompt as an administrator, and follow the instructions bellow.
+Download the [latest version of Prey](https://github.com/prey/prey-node-client/wiki/Installation#download) (MSI installers are available on demand for Pro users), run the command prompt as an administrator, and follow the instructions bellow.
 
 Important: Please reboot after installing Prey.
 
@@ -63,7 +63,7 @@ The  EXE installer already performs a check if a pre-1.x config file is found, s
 
 ### Mac OS X
 
-Donwload the  latest Prey installer for OS X, open a terminal and run the following command:
+Donwload the [latest Prey installer for OS X](https://github.com/prey/prey-node-client/wiki/Installation#download), open a terminal and run the following command:
 
 `API_KEY=foobar123 sudo -E installer -pkg prey-mac-1.X.X-x86.pkg -target /`
 Important: You must pass a valid API_KEY value.
@@ -84,7 +84,7 @@ sudo prey config account authorize -a foobar123   # foobar123 is your API key
 
 #### Ubuntu and Debian-based distros specific instructions
 
-Just download the latest version of Prey, and run the following commands on a terminal:
+Just download the [latest version of Prey](https://github.com/prey/prey-node-client/wiki/Installation#download), and run the following commands on a terminal:
 
 ```
 sudo apt-get update API_KEY=foobar123
