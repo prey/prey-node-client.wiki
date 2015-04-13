@@ -118,16 +118,30 @@ If you are already using a software for managing devices in your organization th
 
 ### Windows
 
+* [Microsoft Group Policy](https://technet.microsoft.com/en-us/windowsserver/bb310732.aspx)
+* [System Center 2012 R2 Configuration Manager](http://www.microsoft.com/en-us/server-cloud/products/system-center-2012-r2-configuration-manager/)
 
 ### Mac OS X
 
 * [Apple Remote Desktop](https://www.apple.com/remotedesktop/)
-* [Munki(OpenSource)](https://github.com/munki/munki)
+* [Munki (Open Source)](https://github.com/munki/munki)
 
 ## Configuring Prey
 
+Due to the fact that Prey is a security software, there's no shortcut to the Prey configurator. Instead, you have to manually run it, by following the instructions below.
+
 ### Windows
+
+Go to the directory where you installed Prey (by default C:\Windows\Prey) and execute the installer, that can be found in `[prey directory]\current\lib\conf\gui\windows\prey-config.exe`. From there, just follow the instructions to get Prey up and running.
 
 ### Mac OS X
 
-### GNU/Linux
+Run the following command to bring up the Prey Configurator and then follow the instructions.
+
+`sudo /usr/lib/prey/current/lib/conf/gui/mac/PreyConfig.app/Contents/MacOS/PreyConfig`
+
+### Ubuntu GNU/Linux
+
+Run the following command to bring up the Prey Configurator and then follow the instructions.
+
+`sudo /usr/lib/prey/current/lib/conf/gui/linux/prey-config.py`
