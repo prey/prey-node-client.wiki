@@ -121,7 +121,7 @@ If you are already using a software for managing devices in your organization th
 
 ### Mac OS X
 
-* (Apple Remote Desktop)[https://www.apple.com/remotedesktop/]
+* [Apple Remote Desktop](https://www.apple.com/remotedesktop/)
 
 ## Configuring Prey
 
