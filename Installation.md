@@ -112,9 +112,16 @@ sudo prey config account authorize -a foobar123 # foobar123 is your API key
 
 ## Mass deployment
 
+All major Operating Systems have their own tools or third-party softwares for mass-executing instructions on more than one computer at a time.
+
+If you are already using a software for managing devices in your organization then al you have to do is massively run the unattended install process in the devices you want to add to your Prey account. Otherwise, below you will find a few softwares that can help you achieve this.
+
 ### Windows
 
+
 ### Mac OS X
+
+* (Apple Remote Desktop)[https://www.apple.com/remotedesktop/]
 
 ## Configuring Prey
 
