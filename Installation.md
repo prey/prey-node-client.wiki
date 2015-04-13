@@ -52,14 +52,19 @@ msiexec.exe /i prey-windows-1.X.X-x64.msi /lv installer.log /qn+ AGREETOLICENSE=
 ```
 And for the  EXE package:
 
+```
 prey-windows-1.X.X-x64.exe /S /API_KEY=foobar123
+```
+
 The difference between these two methods is that:
 
 The MSI package will fail and rollback the installation if it's unable to verify the API_KEY, either because it is invalid or there was a connection error.
-The EXE package, however, will not fail and finish the installation. This allows running the command afterwards or opening the GUI to finish the installation correctly.
-So basically we can choose any of the two behaviours based on the requirements of a specific user. The EXE package is mostly intended for regular users (i.e. not corporate deployments), however we thought it would be good to have the  API_KEY option anyway.
 
-The  EXE installer already performs a check if a pre-1.x config file is found, so basically the account authorize logic was already there.
+The EXE package, however, will not fail and finish the installation. This allows running the command afterwards or opening the GUI to finish the installation correctly.
+
+So basically we can choose any of the two behaviours based on the requirements of a specific user. The EXE package is mostly intended for regular users (i.e. not corporate deployments), however we thought it would be good to have the  `API_KEY` option anyway.
+
+The EXE installer already performs a check if a pre-1.x.x config file is found, so basically the account authorize logic was already there.
 
 ### Mac OS X
 
