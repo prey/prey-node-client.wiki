@@ -63,11 +63,48 @@ The  EXE installer already performs a check if a pre-1.x config file is found, s
 
 ### Mac OS X
 
-http://docs.preyproject.com/article/63-how-to-mass-deploy-prey-for-mac-os-x
+Donwload the  latest Prey installer for OS X, open a terminal and run the following command:
+
+`API_KEY=foobar123 sudo -E installer -pkg prey-mac-1.X.X-x86.pkg -target /`
+Important: You must pass a valid API_KEY value.
+
+The same  PKG we distribute for normal users also contains the logic to check if an `API_KEY env var` is present when running the command. The script will actually check if the key is valid and if the account has available slots before copying anything to disk.
+
+This means that if the `API_KEY` verification fails, the install process will exit with a fatal error and it won't copy anything.
+
+npm
+
+```
+npm install -g prey   # this will make the 'prey' command available system-wide
+sudo prey hooks post_install
+sudo prey config account authorize -a foobar123   # foobar123 is your API key
+```
 
 ### GNU/Linux
 
-http://docs.preyproject.com/article/27-how-to-mass-deploy-prey-for-linux
+#### Ubuntu and Debian-based distros specific instructions
+
+Just download the latest version of Prey, and run the following commands on a terminal:
+
+```
+sudo apt-get update API_KEY=foobar123
+sudo -E dpkg -i prey_1.X.X_amd64.deb
+```
+In case dependencies aren't found, just run these two additional commands:
+
+```
+sudo apt-get -f install API_KEY=foobar123
+sudo -E dpkg -i prey_1.X.X_amd64.deb
+```
+
+#### npm
+
+```
+npm install -g prey   # this will make the 'prey' command available system-wide
+sudo prey hooks post_install
+sudo prey config account authorize -a foobar123 # foobar123 is your API key
+```
+
 ## Mass deployment
 
 ### Windows
